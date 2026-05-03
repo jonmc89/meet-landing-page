@@ -20,6 +20,7 @@
 body {
     font-family: "Red Hat Display", Arial, Helvetica, sans-serif;
     overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
 /* || Main Styles */
@@ -70,7 +71,7 @@ h1 {
 .hero-text-container p {
     color: var(--Slate-600);
     line-height: 150%;
-    font-size: clamp(1rem, 5vw, 1.1rem);
+    font-size: clamp(1rem, 5vw, 1.2rem);
     margin-block-end: 1.5rem;
 }
 
@@ -105,6 +106,158 @@ h1 {
     width: 10.0625rem;
 }
 
+/* Main Content Section */
+
+.main-content-section {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 2rem 4rem 2rem;
+}
+
+.number-divider-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block-end: 3.9375rem;
+}
+
+.line {
+    width: 0.1rem;
+    height: 5rem;
+    border: 0.1rem solid var(--Slate-300);
+}
+
+.number {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    background-color: var(--White);
+    border: 0.1rem solid var(--Slate-300);
+    border-radius: 50%;
+    padding: 1.5rem;
+    height: 2rem;
+    width: 2rem;
+}
+
+.number p {
+    color: var(--Slate-600);
+    font-weight: 900;
+}
+
+.img-grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1rem;
+    margin-block-end: 4rem;
+}
+
+.img-grid-container img {
+    border-radius: 1rem;
+    height: 9rem;
+    width: auto;
+}
+
+.main-content-text-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+h2 {
+    color: var(--Cyan-600);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.3rem;
+    margin-block-end: 1rem;
+}
+
+h3 {
+    color: var(--Slate-900);
+    font-size: clamp(2rem, 5vw, 2.2rem);
+    font-weight: 900;
+    margin-block-end: 2rem;
+}
+
+.main-content-text-container p {
+    font-size: clamp(1rem, 5vw, 1.2rem);
+    color: var(--Slate-600);
+    line-height: 150%;
+    width: 80%;
+}
+
+/* Footer */
+
+footer {
+    position: relative;
+    padding: 4rem 2rem 0 2rem;
+    width: 100%;
+}
+
+footer::after {
+    position: absolute;
+    content: "";
+    background-image: url(./assets/mobile/image-footer.jpg);
+    background-size: cover;
+    width: 100%;
+    height: 26rem;
+    background-color: var(--Cyan-600);
+    top: 10.5rem;
+    left: 0;
+    z-index: -2;
+}
+footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    height: 26rem;
+    top: 10.5rem;
+    background-color: var(--Cyan-600);
+    opacity: 0.9; /* <— control tint strength here */
+    z-index: -1;
+}
+
+.footer-text-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 99;
+}
+
+.footer-header {
+    color: var(--White);
+    font-size: 2rem;
+    letter-spacing: 0;
+    margin-block-end: 1.5rem;
+}
+
+.footer-text {
+    font-size: clamp(1rem, 5vw, 1.2rem);
+    color: var(--White);
+    margin-block-end: 1.5rem;
+}
+
+.footer-btn {
+    color: var(--White);
+    cursor: pointer;
+    font-weight: 900;
+    border: none;
+    border-radius: 1.8125rem;
+    background-color: var(--Purple-600);
+    height: 3.5rem;
+    width: 12.0625rem;
+    padding: 1rem 2.5rem;
+}
+
+.footer-btn span {
+    color: var(--Purple-300);
+}
+
 /* || Media Query */
 
 @media screen and (min-width: 48rem) {
@@ -129,6 +282,36 @@ h1 {
 
     .hero-text-container p {
         width: 60%;
+    }
+
+    .main-content-section {
+        padding: 3.5rem 2rem 4rem 2rem;
+    }
+
+    .img-grid-container {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: 1fr;
+        gap: 1.5rem;
+    }
+
+    .img-grid-container img {
+        height: 9rem;
+    }
+
+    h3 {
+        width: 60%;
+    }
+
+    .main-content-text-container p {
+        width: 70%;
+    }
+
+    footer {
+        padding: 4rem 2rem;
+    }
+
+    .footer-text {
+        width: 80%;
     }
 }
 
@@ -169,5 +352,36 @@ h1 {
     h1,
     .hero-text-container p {
         width: 100%;
+    }
+
+    .main-content-section {
+        padding: 3.5rem 5rem 4.5rem 5rem;
+    }
+
+    .img-grid-container img {
+        height: 16rem;
+    }
+
+    h3 {
+        width: 30%;
+    }
+
+    .main-content-text-container p {
+        width: 30%;
+    }
+
+    .footer-text-container {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        justify-content: space-around;
+    }
+
+    .footer-header {
+        width: 40%;
+    }
+
+    .footer-text {
+        width: 20%;
     }
 }
